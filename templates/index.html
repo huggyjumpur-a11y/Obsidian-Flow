@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil - Obsidian Flow{% endblock %}
+
+{% block content %}
+<header class="section">
+    <h1>Obsidian Flow : Maîtrisez le Séquencement de Vos Projets</h1>
+    <p class="text-muted" style="font-size: 1.2em; max-width: 800px; margin: 0 auto 30px;">L'application ultime pour garantir que chaque tâche est accomplie dans l'ordre logique, sans sauter d'étapes.</p>
+    
+    <img src="{{ url_for('static', filename='app_mockup.png') }}" 
+         alt="" 
+         class="app-mockup-img">
+    
+    <div style="margin-top: 40px;">
+        <a href="{{ url_for('download_windows') }}" class="btn-accent" style="padding: 15px 30px; margin-right: 20px; font-size: 1.1em;">
+            Télécharger pour Windows
+        </a>
+        
+        <span class="btn-disabled" style="display: inline-block; padding: 15px 30px; background-color: #333; color: #666; font-weight: bold; font-size: 1.1em; border: 1px solid #666;">
+            Télécharger pour Android (Bientôt Disponible)
+        </span>
+    </div>
+</header>
+
+<section class="section" style="padding-top: 20px;">
+    <h2>Nos Fonctionnalités Clés</h2>
+    <div style="display: flex; justify-content: space-around; margin-top: 30px; flex-wrap: wrap;">
+        
+        <div class="feature-card">
+            <h3>🔒 Dépendance Séquentielle</h3>
+            <p class="text-muted">Impossible de valider T(n) si T(n-1) est terminée. Fini les erreurs d'ordre.</p>
+        </div>
+        <div class="feature-card">
+            <h3>✅ Clarté Visuelle</h3>
+            <p class="text-muted">Mise en évidence des tâches terminées (vert) et en attente, pour une lecture facile du flow.</p>
+        </div>
+        <div class="feature-card">
+            <h3>📱 Conception Mobile</h3>
+            <p class="text-muted">Interface optimisée pour une utilisation au doigt, idéale pour les utilisateurs mobiles.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

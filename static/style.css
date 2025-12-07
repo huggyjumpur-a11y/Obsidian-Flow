@@ -1,0 +1,162 @@
+/* Variables de couleurs - Thème Obsidian Flow (Dark/Gris) */
+:root {
+    --bg-dark: #1E2125; /* Noir charbon, arrière-plan principal */
+    --bg-dot-grid: #282C34; /* Couleur pour le fond du motif à pois */
+    --bg-sidebar: #24272B; /* Couleur du panneau latéral / navbar */
+    --accent-color: #FFFFFF; /* Blanc pour les accents/icônes */
+    --text-light: #FFFFFF;
+    --text-muted: #CCCCCC;
+    --error-color: #f44336;
+    --success-color: #4CAF50;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    /* Motif de grille de points pour l'arrière-plan */
+    background-image: radial-gradient(var(--bg-dot-grid) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* --- Navigation Bar --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: var(--bg-sidebar); 
+    box-shadow: none; 
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+}
+.nav-brand {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--accent-color); 
+}
+.nav-links a, .nav-links span {
+    color: var(--text-muted);
+    text-decoration: none;
+    margin-left: 20px;
+    padding: 8px 15px;
+    border-radius: 0; 
+    transition: background-color 0.3s;
+}
+.nav-links a:hover {
+    background-color: rgba(255, 255, 255, 0.1); 
+    color: var(--text-light);
+}
+
+.btn-accent {
+    background-color: var(--bg-dark); 
+    color: var(--accent-color) !important;
+    border: 1px solid var(--accent-color); 
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none !important;
+    border-radius: 0;
+}
+
+/* --- Layout Principal --- */
+main {
+    padding: 0; 
+    min-height: 80vh; 
+}
+.section {
+    padding: 60px 20px;
+    margin: 0; 
+    background-color: transparent; 
+    border-radius: 0; 
+    box-shadow: none;
+    text-align: center;
+}
+h1, h2, h3 {
+    color: var(--text-light);
+}
+
+/* --- Formulaires et Conteneurs --- */
+.form-container {
+    max-width: 400px;
+    margin: 40px auto;
+    background-color: var(--bg-sidebar); 
+    padding: 30px;
+    border-radius: 0; 
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: left;
+}
+.form-container label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text-light);
+}
+.form-container input[type="email"],
+.form-container input[type="password"],
+.form-container input[type="text"] {
+    width: calc(100% - 22px);
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #555;
+    background-color: var(--bg-dark); 
+    color: var(--text-light);
+    border-radius: 0;
+}
+.form-container button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background-color: var(--bg-dark); 
+    color: var(--accent-color);
+    border: 1px solid var(--accent-color);
+    border-radius: 0;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+}
+
+/* --- Image Mockup (Aperçu) --- */
+.app-mockup-img {
+    max-width: 80%;
+    height: auto; 
+    border-radius: 0 !important; 
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+    margin-bottom: 40px; 
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Cartes de Fonctionnalités --- */
+.feature-card {
+    background-color: var(--bg-sidebar); 
+    padding: 25px; 
+    border-radius: 0; 
+    width: 30%; 
+    min-width: 250px; 
+    margin: 10px; 
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* --- Messages Flash --- */
+.flash-messages {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+.alert {
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 0; 
+    font-weight: bold;
+}
+.alert-danger { background-color: var(--error-color); color: white; }
+.alert-success { background-color: var(--success-color); color: white; }
+
+/* --- Footer --- */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--bg-sidebar);
+    color: var(--text-muted);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}

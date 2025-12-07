@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Obsidian Flow{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Obsidian Flow</div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Accueil</a>
+            {% if session.get('user_email') %}
+                {% set db = g.get('_database') %}
+                {% set user_is_admin = db.execute("SELECT is_admin FROM users WHERE email=?", (session['user_email'],)).fetchone()['is_admin'] if db and db.execute("SELECT is_admin FROM users WHERE email=?", (session['user_email'],)).fetchone() else 0 %}
+                
+                {% if user_is_admin == 1 %}
+                    <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+                {% endif %}
+                <a href="{{ url_for('logout') }}" class="btn-accent">Déconnexion ({{ session['user_email'] }})</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn-accent">Connexion</a>
+                <a href="{{ url_for('register') }}">Inscription</a>
+            {% endif %}
+        </div>
+    </nav>
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+            </div>
+        {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+        © 2025 Obsidian Flow. Tous droits réservés.
+    </footer>
+</body>
+</html>
